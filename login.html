@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title> <!-- Set the browser tab title. -->
+  <link rel="stylesheet" href="styles.css"> <!-- Load the shared stylesheet. -->
+  <script src="auth.js" defer></script> <!-- Run the login code after the HTML loads. -->
+</head>
+<body>
+  <main class="auth-page"> <!-- Group the authentication content. -->
+    <div class="theme-toolbar"> <!-- Place the theme switch at the top. -->
+      <button id="theme-toggle" type="button" title="Switch theme"> <!-- Create the theme switch button. -->
+        <span class="theme-track"> <!-- Group the switch components. -->
+          <span class="theme-cloud"></span> <!-- Draw the light-mode cloud. -->
+          <span class="theme-stars">✦ · ✧</span> <!-- Show dark-mode stars. -->
+          <span class="theme-thumb"></span> <!-- Draw the sliding sun or moon. -->
+        </span>
+      </button>
+    </div>
+    <section class="panel auth-card"> <!-- Create the login and signup panel. -->
+      <h1>CYBRIO</h1> <!-- Display the Cybrio name. -->
+      <div class="auth-tabs"> <!-- Group the authentication tabs. -->
+        <button class="action" id="login-tab" type="button" data-current>Login</button> <!-- Select Login by default. -->
+        <button class="action" id="signup-tab" type="button">Sign up</button> <!-- Open Sign up when selected. -->
+      </div>
+      <form id="login-form"> <!-- Start the login form. -->
+        <h2>Welcome back</h2> <!-- Welcome the returning student. -->
+        <label for="login-email">Email</label> <!-- Label the email input. -->
+        <input id="login-email" type="email" autocomplete="username" required> <!-- Collect the login email and allow autofill. -->
+        <label for="login-password">Password</label> <!-- Label the password input. -->
+        <input id="login-password" type="password" autocomplete="current-password" required> <!-- Collect the password without displaying it. -->
+        <button class="action" type="submit">Login</button> <!-- Submit the login form. -->
+      </form>
+      <form id="signup-form" hidden> <!-- Start the registration form hidden. -->
+        <h2>Create your account</h2> <!-- Display the account creation heading. -->
+        <label for="signup-first">First name</label> <!-- Label the first name input. -->
+        <input id="signup-first" maxlength="50" required> <!-- Collect a required first name. -->
+        <label for="signup-last">Last name</label> <!-- Label the last name input. -->
+        <input id="signup-last" maxlength="50" required> <!-- Collect a required last name. -->
+        <label for="signup-email">Email</label> <!-- Label the registration email. -->
+        <input id="signup-email" type="email" autocomplete="username" required> <!-- Collect a required email address. -->
+        <label for="signup-password">Password (at least 8 characters)</label> <!-- Explain the password length requirement. -->
+        <input id="signup-password" type="password" minlength="8" autocomplete="new-password" required> <!-- Collect a password with at least eight characters. -->
+        <button class="action" type="submit">Create account</button> <!-- Submit the registration form. -->
+      </form>
+      <p id="auth-status"></p> <!-- Show account messages here. -->
+      <p class="auth-note">Your account and progress are stored in this browser.</p> <!-- Explain where the account data is stored. -->
+    </section>
+  </main>
+</body>
+</html>

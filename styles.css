@@ -1,0 +1,1071 @@
+* {
+  box-sizing: border-box; /* Include padding and borders in the element's declared size */
+}
+
+:root {
+  color-scheme: dark; /* Tell the browser which theme to use for native controls */
+  --ink: #ebf1f8; /* Main text color */
+  --muted: #96a5b8; /* Secondary text color */
+  --mint: #3be5ac; /* Theme accent used for progress and focus */
+  --line: #ffffff12; /* Subtle border color */
+  --mono: ui-monospace, Consolas, monospace; /* Monospace font stack */
+  --nav-text: #aab8ca; /* Navigation text color */
+  --chart-line: #3be5ac; /* Chart line and fill accent */
+  --chart-grid: #ffffff0e; /* Chart gridline color */
+  --chart-marker: #131b23; /* Interior color of chart marker dots */
+  --chart-text: #a2afc1; /* Chart label color */
+  --pointer-point: #54bba9; /* Home background diamond color */
+}
+
+a {
+  color: inherit;
+  text-decoration: none; /* Control link underlines */
+}
+
+body {
+  margin: 0; /* Set the space outside the element */
+  min-height: 100vh;
+  color: var(--ink);
+  font: 15px/1.45 system-ui,sans-serif; /* Set the text size, line height, family, or weight */
+  background: #080b12;
+}
+
+body::before {
+  content: ""; /* Create the decorative pseudo-element */
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* Let pointer events pass through this decorative layer */
+  background: linear-gradient(#a8b4cf08 1px,transparent 1px),linear-gradient(90deg,#a8b4cf08 1px,transparent 1px),radial-gradient(ellipse at 69% 1%,#103a32aa,transparent 38%),radial-gradient(ellipse at 10% 87%,#342265b5,transparent 31%);
+  background-size: 48px 48px,48px 48px,auto,auto; /* Set the size of each background layer */
+}
+
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 248px minmax(0,1fr); /* Set the number and widths of grid columns */
+  gap: 20px; /* Set the spacing between children */
+  min-height: 100vh;
+  padding: 16px 24px 16px 16px; /* Set the space inside the element */
+  transition: grid-template-columns .22s ease; /* Set how property changes animate */
+}
+
+aside {
+  position: sticky;
+  top: 16px; /* Set the distance from the top */
+  height: calc(100dvh - 32px);
+  padding: 17px 16px 18px; /* Set the space inside the element */
+  display: flex;
+  flex-direction: column; /* Set the direction of the flex layout */
+  gap: 26px; /* Set the spacing between children */
+  border: 1px solid #ffffff29;
+  border-radius: 27px; /* Round the corners */
+  background: radial-gradient(ellipse at 28% 100%,#413079e8,transparent 62%),#151821e8;
+  box-shadow: inset 0 1px 0 #ffffff12; /* Add the listed shadows or inset highlights */
+}
+
+button,input {
+  font: inherit; /* Set the text size, line height, family, or weight */
+  color: inherit;
+}
+
+button {
+  cursor: pointer; /* Choose the pointer shown over this element */
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible {
+  outline: 2px solid var(--mint); /* Draw a focus outline */
+  outline-offset: 3px; /* Place the focus outline away from the edge */
+}
+
+.brand {
+  height: 46px;
+  display: flex;
+  align-items: center; /* Align children across the layout axis */
+  gap: 10px; /* Set the spacing between children */
+}
+
+.brand strong {
+  letter-spacing: .16em; /* Adjust the space between letters */
+  font-size: 19px;
+}
+
+nav a > span:first-child, /* Include this selector in the shared rule below */
+.brand > span, /* Include this selector in the shared rule below */
+#sidebar-toggle {
+  display: inline-flex;
+  align-items: center; /* Align children across the layout axis */
+  justify-content: center; /* Align or distribute children along the layout axis */
+  flex-shrink: 0; /* Control whether the item can shrink */
+}
+
+svg.icon {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor; /* Set the SVG line color */
+  fill: none; /* Set the SVG interior color */
+  stroke-width: 1.65; /* Set the SVG line thickness */
+  stroke-linecap: round; /* Set the shape of SVG line ends */
+  stroke-linejoin: round; /* Set the shape of SVG line corners */
+}
+
+.brand>span {
+  color: var(--mint);
+}
+
+.brand>span svg {
+  width: 29px;
+  height: 29px;
+}
+
+#sidebar-toggle {
+  width: 44px;
+  height: 44px;
+  margin-left: auto; /* Set the outside spacing on the left */
+  background: #ffffff0a;
+  border: 1px solid #ffffff1d;
+  border-radius: 13px; /* Round the corners */
+  color: #c9d5e4;
+}
+
+nav {
+  display: grid;
+  gap: 8px; /* Set the spacing between children */
+}
+
+nav a,.profile {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid transparent;
+  border-radius: 13px; /* Round the corners */
+  display: flex;
+  align-items: center; /* Align children across the layout axis */
+  gap: 13px; /* Set the spacing between children */
+  text-align: left; /* Align the text */
+  background: none;
+  color: var(--nav-text);
+  padding: 0 16px; /* Set the space inside the element */
+  white-space: nowrap; /* Control text wrapping */
+}
+
+[data-page]:hover,#sidebar-toggle:hover,.action:hover {
+  background: #ffffff15;
+}
+
+[data-page][data-current] {
+  background: #36e2aa20;
+  border-color: #47e9b549; /* Set the outline color */
+  color: #e6fff8;
+  box-shadow: inset 0 0 12px #5affc50a; /* Add the listed shadows or inset highlights */
+}
+
+.profile {
+  margin-top: auto; /* Set the outside spacing above */
+  padding: 9px 16px; /* Set the space inside the element */
+  background: #ffffff0a;
+  border-color: #ffffff15; /* Set the outline color */
+  color: var(--ink);
+}
+
+.profile strong {
+  font-weight: 600;
+}
+
+.profile small {
+  display: block;
+  font: 10px var(--mono); /* Set the text size, line height, family, or weight */
+  color: var(--muted);
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--mint);
+  border-radius: 50%; /* Round the corners */
+  display: grid;
+  place-items: center; /* Align children in both axes */
+  color: var(--mint);
+  background: #151b2a;
+  font: bold 16px var(--mono); /* Set the text size, line height, family, or weight */
+  flex-shrink: 0; /* Control whether the item can shrink */
+}
+
+main {
+  min-width: 0;
+}
+
+header {
+  display: flex;
+  align-items: end; /* Align children across the layout axis */
+  justify-content: space-between; /* Align or distribute children along the layout axis */
+  gap: 12px; /* Set the spacing between children */
+  margin: 7px 0 21px; /* Set the space outside the element */
+  min-height: 70px;
+}
+
+h1,h2,p {
+  margin: 0; /* Set the space outside the element */
+}
+
+h1 {
+  font-size: clamp(26px,2.65vw,40px);
+  line-height: 1.15;
+  letter-spacing: -.025em; /* Adjust the space between letters */
+  overflow-wrap: anywhere; /* Allow long text to wrap before it overflows */
+}
+
+.eyebrow,.label,.change,.badge {
+  font: 12px/1.3 var(--mono); /* Set the text size, line height, family, or weight */
+  letter-spacing: .12em; /* Adjust the space between letters */
+  color: var(--muted);
+}
+
+.eyebrow,.change {
+  color: var(--mint);
+}
+
+.eyebrow {
+  margin-bottom: 10px; /* Set the outside spacing below */
+}
+
+.badge {
+  padding: 11px 14px; /* Set the space inside the element */
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 3px #ffffff04; /* Add the listed shadows or inset highlights */
+  border-radius: 12px; /* Round the corners */
+  white-space: nowrap; /* Control text wrapping */
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr)); /* Set the number and widths of grid columns */
+  gap: 20px; /* Set the spacing between children */
+  margin-bottom: 20px; /* Set the outside spacing below */
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 21px; /* Round the corners */
+  background: #c2ccdc09;
+  box-shadow: inset 0 0 0 3px #ffffff03; /* Add the listed shadows or inset highlights */
+  min-width: 0;
+}
+
+.metric {
+  padding: 23px 22px 20px; /* Set the space inside the element */
+  min-height: 140px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 40px;
+  line-height: 1.15;
+  margin: 10px 0 4px; /* Set the space outside the element */
+}
+
+.metric p {
+  color: var(--muted);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); /* Set the number and widths of grid columns */
+  gap: 20px; /* Set the spacing between children */
+  min-height: max(455px,calc(100vh - 299px));
+}
+
+.chart-panel,.progress-panel {
+  padding: 22px; /* Set the space inside the element */
+}
+
+.chart-panel {
+  display: flex;
+  flex-direction: column; /* Set the direction of the flex layout */
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between; /* Align or distribute children along the layout axis */
+  gap: 8px; /* Set the spacing between children */
+}
+
+.panel-heading h2,.overview h2 {
+  font-weight: 400;
+}
+
+#chart {
+  margin: auto 0; /* Set the space outside the element */
+  width: 100%;
+}
+
+#chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible; /* Control content extending beyond the element */
+}
+
+.overview {
+  display: flex;
+  align-items: center; /* Align children across the layout axis */
+  gap: 18px; /* Set the spacing between children */
+  margin: 15px 0 28px; /* Set the space outside the element */
+}
+
+.overview p {
+  line-height: 1.3;
+  color: #bec9d7;
+  margin-top: 5px; /* Set the outside spacing above */
+}
+
+.ring {
+  position: relative;
+  width: 90px;
+  aspect-ratio: 1; /* Keep the stated width-to-height ratio */
+  flex-shrink: 0; /* Control whether the item can shrink */
+  display: grid;
+  place-items: center; /* Align children in both axes */
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none; /* Set the SVG interior color */
+  stroke: #ffffff13; /* Set the SVG line color */
+  stroke-width: 7; /* Set the SVG line thickness */
+  transform: rotate(-90deg); /* Move or rotate the element without affecting layout */
+}
+
+.ring-value {
+  stroke: var(--mint); /* Set the SVG line color */
+  stroke-linecap: round; /* Set the shape of SVG line ends */
+}
+
+.ring strong {
+  font-size: 19px;
+}
+
+.progress-row {
+  margin-top: 11px; /* Set the outside spacing above */
+}
+
+.progress-row div {
+  display: flex;
+  justify-content: space-between; /* Align or distribute children along the layout axis */
+  gap: 8px; /* Set the spacing between children */
+}
+
+.progress-row small {
+  color: var(--muted);
+  font: 12px var(--mono); /* Set the text size, line height, family, or weight */
+}
+
+progress {
+  width: 100%;
+  height: 6px;
+  display: block;
+  margin-top: 6px; /* Set the outside spacing above */
+  appearance: none; /* Control the browser's native styling */
+  border: none;
+  border-radius: 12px; /* Round the corners */
+  overflow: hidden; /* Control content extending beyond the element */
+  background: #ffffff14;
+}
+
+progress::-webkit-progress-bar {
+  background: #ffffff14;
+  border-radius: 12px; /* Round the corners */
+}
+
+progress::-webkit-progress-value {
+  background: var(--mint);
+  border-radius: 12px; /* Round the corners */
+}
+
+progress::-moz-progress-bar {
+  background: var(--mint);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); /* Set the number and widths of grid columns */
+  gap: 16px; /* Set the spacing between children */
+}
+
+.cards article,.settings {
+  padding: 23px; /* Set the space inside the element */
+}
+
+.cards p,.settings p {
+  margin: 9px 0 15px; /* Set the space outside the element */
+  color: var(--muted);
+}
+
+.settings {
+  max-width: 660px; /* Limit the width */
+}
+
+.action,input {
+  padding: 10px 14px; /* Set the space inside the element */
+  min-height: 44px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px; /* Round the corners */
+  background: #ffffff0b;
+}
+
+.action {
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center; /* Align children across the layout axis */
+}
+
+input {
+  width: min(100%,420px);
+  display: block;
+  margin: 7px 0 16px; /* Set the space outside the element */
+}
+
+.search-label {
+  color: var(--muted);
+}
+
+@media (width > 700px) { /* Apply these layout rules at the stated viewport width */
+  .shell.compact {
+    grid-template-columns: 76px minmax(0,1fr); /* Set the number and widths of grid columns */
+  }
+
+  .compact aside {
+    padding-inline: 10px; /* Set the inside spacing on the horizontal sides */
+  }
+
+  .compact .brand>span,.compact .brand strong,.compact nav a>span:last-child,.compact .profile>span:last-child {
+    display: none; /* Hide this element so it takes up no layout space */
+  }
+
+  .compact #sidebar-toggle {
+    margin: auto; /* Set the space outside the element */
+  }
+
+  .compact nav a,.compact .profile {
+    padding-inline: 0; /* Set the inside spacing on the horizontal sides */
+    justify-content: center; /* Align or distribute children along the layout axis */
+  }
+}
+
+main {
+  animation: appear .2s ease-out; /* Run the named animation with the stated timing */
+}
+
+@keyframes appear { /* Define the page entrance animation */
+  from { /* Set the starting state of the animation */
+    opacity: .5; /* Set the transparency */
+    transform: translateY(4px); /* Move or rotate the element without affecting layout */
+  }
+  to { /* Set the ending state of the animation */
+    opacity: 1; /* Set the transparency */
+    transform: none; /* Move or rotate the element without affecting layout */
+  }
+}
+
+@media (max-width:1050px) { /* Apply these layout rules at the stated viewport width */
+  .shell {
+    grid-template-columns: 205px minmax(0,1fr); /* Set the number and widths of grid columns */
+  }
+  .dashboard {
+    grid-template-columns: 1fr; /* Set the number and widths of grid columns */
+    min-height: 0;
+  }
+  .chart-panel {
+    min-height: 340px;
+  }
+  .overview {
+    margin-top: 0; /* Set the outside spacing above */
+  }
+}
+
+@media (max-width:700px) { /* Apply these layout rules at the stated viewport width */
+  .shell {
+    display: flex;
+    flex-direction: column; /* Set the direction of the flex layout */
+    gap: 13px; /* Set the spacing between children */
+    padding: 12px; /* Set the space inside the element */
+  }
+  aside {
+    position: static;
+    height: auto;
+    padding: 12px; /* Set the space inside the element */
+    gap: 10px; /* Set the spacing between children */
+    border-radius: 19px; /* Round the corners */
+  }
+  #sidebar-toggle {
+    display: none; /* Hide this element so it takes up no layout space */
+  }
+  nav {
+    grid-template-columns: repeat(3,minmax(0,1fr)); /* Set the number and widths of grid columns */
+    gap: 4px; /* Set the spacing between children */
+  }
+  nav a {
+    min-height: 44px;
+    padding: 4px; /* Set the space inside the element */
+    justify-content: center; /* Align or distribute children along the layout axis */
+    gap: 4px; /* Set the spacing between children */
+    font-size: 13px;
+    white-space: normal; /* Control text wrapping */
+  }
+  .profile {
+    position: absolute;
+    top: 24px; /* Set the distance from the top */
+    right: 27px; /* Set the distance from the right */
+    width: auto;
+    min-height: 44px;
+    padding: 0 6px; /* Set the space inside the element */
+  }
+  .avatar {
+    width: 29px;
+    height: 29px;
+    font-size: 13px;
+  }
+  header {
+    min-height: 0;
+    align-items: start; /* Align children across the layout axis */
+    flex-direction: column; /* Set the direction of the flex layout */
+  }
+  .metrics {
+    gap: 7px; /* Set the spacing between children */
+  }
+  .metric {
+    padding: 10px; /* Set the space inside the element */
+    min-height: 0;
+  }
+  .metric strong {
+    font-size: 26px;
+  }
+  .label,.badge,.change {
+    font-size: 10px;
+  }
+  .metric p {
+    font-size: 12px;
+  }
+  .dashboard {
+    gap: 12px; /* Set the spacing between children */
+  }
+  .chart-panel {
+    min-height: 255px;
+  }
+  .chart-panel,.progress-panel {
+    padding: 15px; /* Set the space inside the element */
+  }
+}
+
+@media (prefers-reduced-motion:reduce) { /* Apply these rules when reduced motion is requested */
+  *,*::before,*::after {
+    animation: none!important; /* Run the named animation with the stated timing and override the regular motion rules */
+    transition: none!important; /* Set how property changes animate and override the regular motion rules */
+  }
+  .pointer-background {
+    display: none; /* Hide this element so it takes up no layout space */
+  }
+}
+
+.chart-grid {
+  stroke: var(--chart-grid); /* Set the SVG line color */
+}
+
+.chart-line, .chart-dot {
+  stroke: var(--chart-line); /* Set the SVG line color */
+}
+
+.chart-dot {
+  stroke-width: 2; /* Give each chart point the same outline width. */
+  fill: var(--chart-marker); /* Set the SVG interior color */
+}
+
+.chart-label {
+  text-anchor: middle; /* Center each label on its chart point. */
+  font-family: monospace; /* Use equal-width characters for the labels. */
+  font-size: 12px; /* Keep chart labels compact. */
+  fill: var(--chart-text); /* Set the SVG interior color */
+}
+
+.chart-fill {
+  stop-color: var(--chart-line); /* Set this SVG gradient stop's color */
+}
+
+.theme-toolbar {
+  display: flex;
+  justify-content: flex-end; /* Align or distribute children along the layout axis */
+  margin-bottom: 6px; /* Set the outside spacing below */
+}
+
+:root[data-theme=light] {
+  color-scheme: light; /* Tell the browser which theme to use for native controls */
+  --ink: #000; /* Main text color */
+  --muted: #292929; /* Secondary text color */
+  --mint: #000080; /* Theme accent used for progress and focus */
+  --line: #dedede; /* Subtle border color */
+  --nav-text: #111; /* Navigation text color */
+  --chart-line: #000080; /* Chart line and fill accent */
+  --chart-grid: #dedede; /* Chart gridline color */
+  --chart-marker: #fff; /* Interior color of chart marker dots */
+  --chart-text: #111; /* Chart label color */
+  --pointer-point: #6b8cff; /* Home background diamond color */
+}
+
+[data-theme=light] body,[data-theme=light] aside,[data-theme=light] .panel {
+  background: #fff;
+}
+
+[data-theme=light] body::before {
+  background: none;
+}
+
+[data-theme=light] :is(aside, .panel) {
+  border-color: var(--line); /* Set the outline color */
+  box-shadow: none; /* Add the listed shadows or inset highlights */
+}
+
+[data-theme=light] .overview p {
+  color: var(--muted);
+}
+
+[data-theme=light] :is(nav a, .profile, .action, button:not(#theme-toggle)), /* Include this selector in the shared rule below */
+[data-theme=light] #sidebar-toggle {
+  color: #fff;
+  background: #000080;
+  border-color: #000080; /* Set the outline color */
+}
+
+[data-theme=light] :is([data-page], .action, button:not([id])):hover, /* Include this selector in the shared rule below */
+[data-theme=light] #sidebar-toggle:hover {
+  background: #000080;
+}
+
+[data-theme=light] [data-page][data-current] {
+  background: #000080;
+  border-color: #000080; /* Set the outline color */
+  box-shadow: inset 0 0 0 1px #ffffff88; /* Add the listed shadows or inset highlights */
+}
+
+[data-theme=light] .avatar {
+  background: #fff;
+  color: #000080;
+  border-color: #fff; /* Set the outline color */
+}
+
+[data-theme=light] .profile small {
+  color: #fff;
+}
+
+[data-theme=light] input {
+  background: #fff;
+  border-color: #aaa; /* Set the outline color */
+}
+
+[data-theme=light] .ring svg {
+  stroke: #dedede; /* Set the SVG line color */
+}
+
+[data-theme=light] .ring svg .ring-value {
+  stroke: var(--mint); /* Set the SVG line color */
+}
+
+[data-theme=light] progress,[data-theme=light] progress::-webkit-progress-bar {
+  background: #e5e5e5;
+}
+
+/* Day and night theme switch */
+#theme-toggle,#theme-toggle:hover {
+  display: grid;
+  place-items: center; /* Align children in both axes */
+  min-width: 88px;
+  min-height: 48px;
+  padding: 0; /* Set the space inside the element */
+  border: 0;
+  border-radius: 26px; /* Round the corners */
+  background: transparent;
+}
+
+.theme-track {
+  position: relative;
+  display: block;
+  width: 84px;
+  height: 42px;
+  overflow: hidden; /* Control content extending beyond the element */
+  border-radius: 24px; /* Round the corners */
+  background: #609cdc;
+  box-shadow: inset 0 2px 5px #13294977; /* Add the listed shadows or inset highlights */
+  transition: background .35s ease; /* Set how property changes animate */
+}
+
+.theme-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 5px; /* Set the distance from the top */
+  left: 5px; /* Set the distance from the left */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%; /* Round the corners */
+  background: #ffc545;
+  box-shadow: 0 2px 5px #0005; /* Add the listed shadows or inset highlights */
+  transition: transform .38s cubic-bezier(.2,.75,.25,1),background .35s ease; /* Set how property changes animate */
+}
+
+.theme-thumb::after {
+  content: ""; /* Create the decorative pseudo-element */
+  position: absolute;
+  top: 7px; /* Set the distance from the top */
+  left: 7px; /* Set the distance from the left */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%; /* Round the corners */
+  background: #a8b7cd;
+  box-shadow: 11px 7px 0 -1px #a8b7cd,1px 13px 0 -2px #a8b7cd; /* Add the listed shadows or inset highlights */
+  opacity: 0; /* Set the transparency */
+  transition: opacity .25s ease; /* Set how property changes animate */
+}
+
+.theme-cloud {
+  position: absolute;
+  right: -3px; /* Set the distance from the right */
+  bottom: -9px; /* Set the distance from the bottom */
+  width: 36px;
+  height: 22px;
+  border-radius: 50%; /* Round the corners */
+  background: #fff;
+  box-shadow: -15px 2px #f7fbff,-3px -8px #e0eeff,9px -13px #f7fbff; /* Add the listed shadows or inset highlights */
+  transition: transform .35s ease; /* Set how property changes animate */
+}
+
+.theme-stars {
+  position: absolute;
+  left: 9px; /* Set the distance from the left */
+  top: 10px; /* Set the distance from the top */
+  color: #e7f1ff;
+  letter-spacing: 2px; /* Adjust the space between letters */
+  opacity: 0; /* Set the transparency */
+  transform: translateY(-12px); /* Move or rotate the element without affecting layout */
+  transition: opacity .3s ease,transform .35s ease; /* Set how property changes animate */
+}
+
+[data-theme=dark] .theme-track {
+  background: #192446;
+}
+
+[data-theme=dark] .theme-thumb {
+  transform: translateX(42px); /* Move or rotate the element without affecting layout */
+  background: #dce5f2;
+}
+
+[data-theme=dark] .theme-thumb::after,[data-theme=dark] .theme-stars {
+  opacity: 1; /* Set the transparency */
+}
+
+[data-theme=dark] .theme-stars {
+  transform: translateY(0); /* Move or rotate the element without affecting layout */
+}
+
+[data-theme=dark] .theme-cloud {
+  transform: translateY(27px); /* Move or rotate the element without affecting layout */
+}
+
+/* Decorative pointer-responsive background, behind the page controls. */
+.pointer-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let pointer events pass through this decorative layer */
+}
+
+/* Course catalog additions use the same cards, buttons, and colors as Cybrio. */
+#courses .course-card { /* Keep the artwork and information inside each existing panel. */
+  display: flex; /* Stack the card content vertically. */
+  flex-direction: column; /* Keep the image above the text. */
+  align-items: flex-start; /* Align card content to the left. */
+  gap: 12px; /* Separate each part of the card. */
+}
+
+#courses .course-card[hidden] { /* Let search hide cards even though they use flex layout. */
+  display: none; /* Remove unmatched cards from the grid. */
+}
+
+.course-image { /* Give the supplied images a consistent size. */
+  width: 100%; /* Fill the card width. */
+  height: 150px; /* Keep the top of each card aligned. */
+  object-fit: cover; /* Crop without stretching the image. */
+  border-radius: 12px; /* Match the rounded surfaces elsewhere on the site. */
+}
+
+.course-instructor { /* Arrange the badges and instructor information in rows. */
+  display: flex; /* Lay children out horizontally. */
+  flex-wrap: wrap; /* Allow badges to wrap on narrow cards. */
+  align-items: center; /* Center items vertically. */
+  gap: 8px; /* Separate the items. */
+}
+
+#courses .course-card h2 { /* Keep the course title spaced below its image. */
+  margin-top: 12px; /* Preserve the original gap between image and title. */
+}
+
+#courses .course-price { /* Keep prices aligned at the bottom of their cards. */
+  margin: auto 0 0; /* Let the card expand above the price. */
+}
+
+.course-details summary { /* Make the native disclosure look like other actions. */
+  cursor: pointer; /* Show that the details can be opened. */
+}
+
+
+/* Course detail pages share the catalog's colors and panel styles. */
+.course-overview, .course-sections {
+  max-width: 960px; /* Keep text and section rows easy to scan. */
+}
+.course-overview {
+  padding: clamp(16px, 3vw, 28px); /* Add room around the overview. */
+}
+.course-overview p {
+  margin: 8px 0 20px; /* Separate the introduction from the learning outcomes. */
+}
+.course-overview ul {
+  padding-inline-start: 0; /* Center the list without an offset. */
+  list-style-position: inside; /* Keep the bullets with their text. */
+  margin-bottom: 0; /* Use the panel padding below the final outcome. */
+}
+.course-sections {
+  margin-top: 18px; /* Separate the section list from the overview. */
+}
+.course-sections details + details {
+  border-top: 1px solid var(--line); /* Divide the section rows. */
+}
+.course-sections summary {
+  --thumbnail-width: clamp(60px, 12vw, 105px); /* Use the same width for the thumbnail and side columns. */
+  display: grid; /* Keep the title centered between two equal columns. */
+  grid-template-columns: var(--thumbnail-width) minmax(0, 1fr) var(--thumbnail-width); /* Reserve matching space on both sides. */
+  align-items: center; /* Center the row content vertically. */
+  gap: 14px; /* Leave room between the thumbnail and title. */
+  padding: clamp(12px, 2vw, 20px); /* Give the row a comfortable click area. */
+  cursor: pointer; /* Show that the row can expand. */
+}
+.course-sections summary::-webkit-details-marker {
+  display: none; /* Use the custom chevron in browsers with a default marker. */
+}
+.course-sections summary img {
+  width: var(--thumbnail-width); /* Match the width of the first column. */
+  aspect-ratio: 16 / 9; /* Give thumbnails a consistent ratio. */
+  object-fit: cover; /* Crop the artwork without stretching it. */
+  border-radius: 8px; /* Match the site's rounded surfaces. */
+}
+.course-sections summary small {
+  display: block; /* Put the section number above its title. */
+  color: var(--muted); /* Make the section number secondary to the title. */
+}
+.course-sections summary::after {
+  content: ''; /* Draw the chevron with borders. */
+  width: 8px; /* Set the width of the chevron. */
+  height: 8px; /* Set the height of the chevron. */
+  border-right: 2px solid var(--mint); /* Use the active theme's accent. */
+  border-bottom: 2px solid var(--mint); /* Complete the angled chevron. */
+  margin-inline-start: auto; /* Align the chevron to the trailing edge. */
+  justify-self: end; /* Keep the chevron at the right edge. */
+  transform: rotate(45deg); /* Point down when the row is collapsed. */
+}
+.course-sections details[open] summary::after {
+  transform: rotate(225deg); /* Point up when the row is expanded. */
+}
+.course-section-body {
+  padding: 0 clamp(12px, 2vw, 20px) 20px; /* Inset the expanded content. */
+}
+.course-section-body video {
+  display: block; /* Place the player on its own line. */
+  width: min(100%, 720px); /* Keep the player inside the expanded row. */
+  margin-inline: auto; /* Center the player in the expanded row. */
+  aspect-ratio: 16 / 9; /* Reserve space before playback starts. */
+  background: #111827; /* Fill the player before video frames are shown. */
+  border-radius: 8px; /* Match the thumbnail corners. */
+}
+
+
+/* Keep the linked course artwork at its original size. */
+.course-image-link {
+  display: block; /* Let the full image act as the link. */
+  width: 100%; /* Fill the width of the card. */
+}
+
+/* Center the course content below the left-aligned return link. */
+.course-page > header {
+  justify-content: center; /* Center the heading horizontally on wide screens. */
+  align-items: center; /* Center the heading in the mobile column layout. */
+}
+.course-page > .panel {
+  margin-inline: auto; /* Center both course panels within the page. */
+}
+.course-page > header, .course-page > .panel {
+  text-align: center; /* Center the heading and section text. */
+}
+
+/* Wide glass profile card and shared profile picture. */
+.settings { /* Style the wide glass settings card. */
+  width: 100%; /* Set the element width. */
+  max-width: 760px; /* Limit the width on larger screens. */
+  margin-inline: auto; /* Center the card horizontally. */
+  backdrop-filter: blur(16px); /* Blur the surface behind the glass card. */
+  background: #ffffff0c; /* Set the surface color. */
+}
+[data-theme=light] .settings { /* Use a light glass surface in light mode. */
+  background: #ffffffd9; /* Set the surface color. */
+  box-shadow: 0 12px 40px #17233812; /* Add a soft shadow to the card. */
+}
+.settings > label, .settings > input { /* Make each settings label and field occupy its own row. */
+  display: block; /* Set the element layout. */
+  width: 100%; /* Set the element width. */
+}
+.profile-photo { /* Arrange the profile image and upload label vertically. */
+  display: flex; /* Set the element layout. */
+  flex-direction: column; /* Stack the children vertically. */
+  align-items: center; /* Center the children horizontally. */
+  gap: 12px; /* Space the children apart. */
+  margin-bottom: 24px; /* Leave space below the photo area. */
+}
+#profile-picture[hidden], [hidden] { /* Hide the file input and other elements marked hidden. */
+  display: none !important; /* Remove hidden elements from display. */
+}
+.profile-photo label { cursor: pointer; } /* Show that the change-picture label is clickable. */
+.profile-preview { width: 110px; height: 110px; } /* Set a large square size for the Settings profile photo. */
+.profile-avatar, .profile-preview { /* Clip the profile picture inside its circular frame. */
+  position: relative; /* Position the avatar or its decorative shapes. */
+  overflow: hidden; /* Clip anything that extends outside the avatar. */
+}
+.profile-avatar:not(.has-photo), .profile-preview:not(.has-photo), /* Include both avatars in the default picture style. */
+[data-theme=light] .avatar.profile-avatar:not(.has-photo), /* Include the navigation avatar in light mode. */
+[data-theme=light] .avatar.profile-preview:not(.has-photo) { /* Apply the default profile picture colors in light mode. */
+  background: #d8dcdf; /* Set the surface color. */
+  color: #fff; /* Set the foreground color. */
+}
+.profile-avatar:not(.has-photo)::before, .profile-preview:not(.has-photo)::before { /* Draw the head of the default avatar. */
+  content: ''; /* Create the decorative avatar shape. */
+  position: absolute; /* Position the avatar or its decorative shapes. */
+  top: 17%; /* Position the avatar head from the top. */
+  width: 36%; /* Set the element width. */
+  height: 36%; /* Set the element height. */
+  background: #fff; /* Set the surface color. */
+  border-radius: 50%; /* Round the shape or panel. */
+}
+.profile-avatar:not(.has-photo)::after, .profile-preview:not(.has-photo)::after { /* Draw the shoulders of the default avatar. */
+  content: ''; /* Create the decorative avatar shape. */
+  position: absolute; /* Position the avatar or its decorative shapes. */
+  bottom: -4%; /* Position the shoulders at the bottom. */
+  width: 78%; /* Set the element width. */
+  height: 48%; /* Set the element height. */
+  background: #fff; /* Set the surface color. */
+  border-radius: 50% 50% 0 0; /* Round the shape or panel. */
+}
+.avatar img { /* Fit uploaded images inside their circular avatar. */
+  width: 100%; /* Set the element width. */
+  height: 100%; /* Set the element height. */
+  object-fit: cover; /* Fill the avatar without stretching the picture. */
+}
+/* Project activities use the existing course panel and theme colors. */
+.project-history { /* Place saved work from earlier courses in a separate box. */
+  margin: 16px 0; /* Set the space outside the element. */
+  padding: 16px; /* Set the space inside the element. */
+  border: 1px solid var(--line); /* Draw a subtle border using the theme color. */
+  border-radius: 12px; /* Round the shape or panel. */
+  text-align: left; /* Align saved work to the left. */
+}
+.project-history p { white-space: pre-wrap; overflow-wrap: anywhere; } /* Keep student line breaks and wrap long answers. */
+.project-form textarea { /* Style the project answer field using shared theme colors. */
+  width: 100%; /* Set the element width. */
+  padding: 12px; /* Set the space inside the element. */
+  margin: 8px 0 14px; /* Set the space outside the element. */
+  border: 1px solid var(--line); /* Draw a subtle border using the theme color. */
+  border-radius: 10px; /* Round the shape or panel. */
+  color: var(--ink); /* Set the foreground color. */
+  background: #ffffff0b; /* Set the surface color. */
+  font: inherit; /* Use the site's font for the answer field. */
+  resize: vertical; /* Allow the answer field to resize vertically. */
+}
+[data-theme=light] .project-form textarea { background: #fff; } /* Use a white answer field in light mode. */
+.project-form > label { font-weight: bold; } /* Emphasize the project field label. */
+#project-alert { color: var(--mint); } /* Use the theme accent for the simulated security alert. */
+
+/* Learning Center uses the existing shared panel and theme. */
+.center-intro { /* Group the in-person training information in one panel. */
+  max-width: 850px; /* Keep the description easy to read on wide screens. */
+  padding: clamp(20px, 4vw, 36px); /* Adjust spacing for desktop and phone screens. */
+  margin-inline: auto; /* Center the panel within the page. */
+  text-align: center; /* Center the introduction and WhatsApp action. */
+}
+.center-intro p { /* Space the paragraphs below the heading. */
+  margin: 14px 0; /* Separate the paragraphs. */
+  color: var(--muted); /* Match the site's secondary text color. */
+}
+.whatsapp-action { /* Use the shared button style for the WhatsApp link. */
+  margin-top: 14px; /* Leave space before the contact action. */
+}
+
+/* Training center photos and icon. */
+.center-photos { /* Display the two training photos side by side when space permits. */
+  display: grid; /* Use a responsive image grid. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); /* Stack photos on smaller screens. */
+  gap: 14px; /* Leave space between the photos. */
+  margin-top: 24px; /* Separate images from the introduction. */
+}
+.center-photos figure { /* Keep the image and its label together. */
+  margin: 0; /* Remove the default figure margins. */
+}
+.center-photos img { /* Match the images to the rounded site panels. */
+  width: 100%; /* Fill each column. */
+  aspect-ratio: 16 / 10; /* Keep the photos at the same height. */
+  object-fit: cover; /* Crop without stretching. */
+  border-radius: 12px; /* Match the card corners. */
+}
+.center-photos figcaption, .center-intro .center-photo-note { /* Style the photo captions. */
+  color: var(--muted); /* Use the current theme's secondary text color. */
+  font-size: 13px; /* Keep captions smaller than the introduction. */
+}
+.whatsapp-action { /* Keep the icon next to the button text. */
+  gap: 9px; /* Leave space between the icon and text. */
+}
+.whatsapp-icon { /* Size the WhatsApp chat icon. */
+  width: 22px; /* Set the icon width. */
+  height: 22px; /* Set the icon height. */
+  flex-shrink: 0; /* Keep its size when the button text wraps. */
+}
+
+/* Login and Sign up use the site's glass panels and theme colors. */
+.auth-page { /* Style the authentication page container. */
+  position: relative; /* Make the page a positioning reference. */
+  min-height: 100vh; /* Fill at least the viewport height. */
+  padding: 24px; /* Add space around the content. */
+  display: grid; /* Use a grid layout. */
+  align-content: start; /* Place content at the top. */
+}
+.auth-card { /* Style the authentication glass card. */
+  width: min(100%, 480px); /* Limit width while fitting narrow screens. */
+  margin: 30px auto; /* Center the card with vertical spacing. */
+  padding: 26px; /* Add internal space. */
+  backdrop-filter: blur(16px); /* Blur the background behind the card. */
+}
+.auth-card h1 { text-align: center; color: var(--mint); } /* Center the title and use the theme accent. */
+.auth-tabs { display: flex; gap: 10px; margin: 16px 0; } /* Arrange tabs in a row. */
+.auth-tabs button { flex: 1; justify-content: center; } /* Give each tab equal width and center its text. */
+.auth-tabs [data-current] { background: var(--mint); color: #080b12; } /* Highlight the active tab in dark mode. */
+[data-theme=light] .auth-tabs [data-current] { background: #841225; color: white; } /* Apply the red theme accent in light mode. */
+.auth-card input { width: 100%; } /* Make inputs fill the form width. */
+.auth-card form > label { display: block; } /* Place labels above their inputs. */
+.auth-card form > h2 { margin-bottom: 16px; } /* Leave space below form headings. */
+.auth-note, #auth-status { margin-top: 12px; color: var(--muted); } /* Style the local storage note and feedback. */
+/* Center the main form actions on Settings and authentication pages. */
+.settings > button[type="submit"], .auth-card form > button[type="submit"], #logout {
+  display: flex; /* Put each action on its own line. */
+  width: fit-content; /* Keep the button as wide as its label. */
+  margin-inline: auto; /* Center the action horizontally. */
+}
+html[data-theme] .settings #logout {
+  margin-top: 12px; /* Leave space between Save changes and Log out. */
+  background: #b51c35; /* Use red for the logout action in both themes. */
+  border-color: #b51c35; /* Match the button border to its background. */
+  color: white; /* Keep the label readable on the red background. */
+}
+.settings #status {
+  text-align: center; /* Center feedback below the two actions. */
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script> <!-- Run the shared script after the HTML is parsed.  -->
+</head>
+<body>
+  <div class="shell">
+    <main data-view="home">
+      <header>
+        <div>
+          <div class="eyebrow">&gt; ACCESS GRANTED</div>
+          <h1>Welcome back, <span class="profile-name">Omar</span></h1>
+        </div>
+        <span class="badge">CYBERSECURITY PATH</span> <!-- Describe the current learning path. -->
+      </header>
+      <div class="metrics">
+        <article class="panel metric">
+          <div class="label">COURSES COMPLETED</div> <!-- Label the completed-course metric. -->
+          <strong id="completed-courses">0</strong> <!-- Show the student's completed-course count. -->
+          <p>Out of 4 courses</p> <!-- Show how many courses are available. -->
+        </article>
+        <article class="panel metric">
+          <div class="label">INTRO VIDEOS</div> <!-- Label the watched-introduction count. -->
+          <strong id="watched-videos">0</strong> <!-- Show the number of introductions completed. -->
+          <p>Introductions watched</p> <!-- Describe the video counter. -->
+        </article>
+        <article class="panel metric">
+          <div class="label">PROJECT TASKS</div> <!-- Label the company-project count. -->
+          <strong id="saved-tasks">0</strong> <!-- Show the number of saved project tasks. -->
+          <p>Company project work saved</p> <!-- Describe what the task counter measures. -->
+        </article>
+      </div>
+      <div class="dashboard">
+        <section class="panel chart-panel">
+          <div class="panel-heading">
+            <h2 class="label">WEEKLY PROGRESS · ACTIVITY</h2> <!-- Label the weekly learning activity chart. -->
+            <span class="change">0 activities</span> <!-- Show the activity total before JavaScript updates it. -->
+          </div>
+          <div id="chart">
+            <svg viewBox="0 0 624 209">
+                <defs>
+                  <linearGradient id="under-line" x2="0" y2="1">
+                    <stop class="chart-fill" stop-opacity=".20"/>
+                    <stop offset="100%" class="chart-fill" stop-opacity=".08"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 13H619" class="chart-grid"/>
+                <path d="M32 65H619" class="chart-grid"/>
+                <path d="M32 117H619" class="chart-grid"/>
+                <path d="M32 169H619" class="chart-grid"/>
+                <polygon points="32,169 32,113 126,77 220,95 314,41 408,59 502,5 596,23 596,169" fill="url(#under-line)"/>
+                <polyline points="32,113 126,77 220,95 314,41 408,59 502,5 596,23" fill="none" class="chart-line" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="32" cy="113" r="4.4" class="chart-dot"><title>Mon: 3 hours</title></circle>
+                <text x="32" y="196" class="chart-label">Mon</text>
+                <circle cx="126" cy="77" r="4.4" class="chart-dot"><title>Tue: 5 hours</title></circle>
+                <text x="126" y="196" class="chart-label">Tue</text>
+                <circle cx="220" cy="95" r="4.4" class="chart-dot"><title>Wed: 4 hours</title></circle>
+                <text x="220" y="196" class="chart-label">Wed</text>
+                <circle cx="314" cy="41" r="4.4" class="chart-dot"><title>Thu: 7 hours</title></circle>
+                <text x="314" y="196" class="chart-label">Thu</text>
+                <circle cx="408" cy="59" r="4.4" class="chart-dot"><title>Fri: 6 hours</title></circle>
+                <text x="408" y="196" class="chart-label">Fri</text>
+                <circle cx="502" cy="5" r="4.4" class="chart-dot"><title>Sat: 9 hours</title></circle>
+                <text x="502" y="196" class="chart-label">Sat</text>
+                <circle cx="596" cy="23" r="4.4" class="chart-dot"><title>Sun: 8 hours</title></circle>
+                <text x="596" y="196" class="chart-label">Sun</text>
+              </svg>
+          </div>
+        </section>
+        <section class="panel progress-panel">
+          <div class="overview">
+            <div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="43"/><circle class="ring-value" cx="48" cy="48" r="43" pathLength="100" stroke-dasharray="0 100"/></svg><strong>0%</strong></div> <!-- Draw the progress ring starting at zero percent. -->
+            <div>
+              <h2 class="label">OVERALL PROGRESS</h2>
+              <p>Complete each introduction and project task.</p> <!-- Explain how students earn progress. -->
+            </div>
+          </div>
+          <div id="course-progress">
+            <div class="progress-row">
+              <div><span>Network Basics</span><small>0%</small></div> <!-- Show this course and its initial percentage. -->
+              <progress max="100" value="0"></progress> <!-- Create a progress bar starting at zero. -->
+            </div>
+            <div class="progress-row">
+              <div><span>CCNA</span><small>0%</small></div> <!-- Show this course and its initial percentage. -->
+              <progress max="100" value="0"></progress> <!-- Create a progress bar starting at zero. -->
+            </div>
+            <div class="progress-row">
+              <div><span>eJPT</span><small>0%</small></div> <!-- Show this course and its initial percentage. -->
+              <progress max="100" value="0"></progress> <!-- Create a progress bar starting at zero. -->
+            </div>
+            <div class="progress-row">
+              <div><span>Purple Team</span><small>0%</small></div> <!-- Show this course and its initial percentage. -->
+              <progress max="100" value="0"></progress> <!-- Create a progress bar starting at zero. -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

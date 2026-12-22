@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCNA Course</title> <!-- Name this course in the browser tab. -->
+  <link rel="stylesheet" href="styles.css"> <!-- Load the shared Cybrio stylesheet. -->
+  <script src="script.js" defer></script> <!-- Load the shared sidebar and theme controls after HTML parsing. -->
+</head>
+<body>
+  <div class="shell"> <!-- Use the shared layout for the sidebar and main content. -->
+    <main data-view="courses" class="course-page"> <!-- Keep Courses selected in the sidebar. -->
+      <a class="action" href="courses.html">Back to Courses</a> <!-- Link back to the course catalog. -->
+      <header><h1>CCNA Course</h1></header> <!-- Show the course name as the main heading. -->
+      <section class="panel course-overview"> <!-- Group the introduction and outcomes in a shared panel. -->
+        <h2>Introduction</h2> <!-- Label the introduction. -->
+        <p>Explore how switches, routers, and addressing work together to connect devices. The course builds a foundation for reading and troubleshooting small network designs.</p> <!-- Describe the course and its purpose. -->
+        <h2>What You Will Learn</h2> <!-- Label the learning outcomes. -->
+        <ul> <!-- Start a bulleted list of learning outcomes. -->
+          <li>Explain the roles of routers, switches, and end devices.</li> <!-- State the first skill learners will develop. -->
+          <li>Plan IPv4 subnets and identify default gateways.</li> <!-- State the second skill learners will develop. -->
+          <li>Use routing and switching concepts to diagnose connectivity problems.</li> <!-- State the third skill learners will develop. -->
+        </ul>
+      </section>
+      <section class="panel course-sections"> <!-- Group the expandable course sections. -->
+        <details> <!-- Start the first collapsible section. -->
+          <summary> <!-- Show the thumbnail and title for Section 1. -->
+            <img src="course-images/ccna.jpeg" alt=""> <!-- Reuse the course image as the section thumbnail. -->
+            <span><small>Section 1</small><strong>Introduction Video</strong></span> <!-- Show the section number and title. -->
+          </summary>
+          <div class="course-section-body"> <!-- Wrap the content revealed when Section 1 opens. -->
+            <video controls playsinline preload="none" poster="course-images/ccna.jpeg" src="course-videos/ccna.webm"></video> <!-- Play the local introduction video with browser controls and a cover image. -->
+          </div>
+        </details>
+        <details> <!-- Start the second collapsible section. -->
+          <summary> <!-- Show the thumbnail and activity title for Section 2. -->
+            <img src="course-images/ccna.jpeg" alt=""> <!-- Reuse the course image as the section thumbnail. -->
+            <span><small>Section 2</small><strong>Routing and Switching Practice</strong></span> <!-- Show the section number and title. -->
+          </summary>
+          <div class="course-section-body">
+            <h2>Nile Office Company Project</h2>
+            <p>Use your saved device inventory from Network Basics. Plan how the reception, staff and server networks should communicate.</p>
+            <div class="project-history" id="project-history" hidden></div>
+            <p id="project-alert" hidden></p>
+            <p id="project-lock" hidden>Complete the previous course to continue. <a class="action" id="previous-course" href="courses.html">Previous course</a></p>
+            <form class="project-form" data-step="1">
+              <label for="project-answer">Network plan</label>
+              <p>Write a network plan using the devices from your inventory. Choose a subnet for each group, explain the gateways and describe which connections should be allowed.</p>
+              <textarea id="project-answer" rows="6" maxlength="5000" required></textarea>
+              <button class="action" type="submit">Save project work</button>
+              <p id="project-status"></p>
+              <a id="next-course" class="action" href="courses.html" hidden>Continue to next course</a>
+            </form>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cybrio · Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <main data-view="settings">
+      <header><h1>Settings</h1></header>
+      <form class="panel settings">
+        <div class="profile-photo">
+          <span class="avatar profile-preview" title="Profile picture"></span>
+          <label class="action" for="profile-picture">Change profile picture</label>
+          <input type="file" id="profile-picture" accept="image/*" hidden>
+          <button class="action" id="remove-picture" type="button" hidden>Remove profile picture</button>
+        </div>
+        <label for="first-name">First name</label>
+        <input id="first-name" maxlength="50" required>
+        <label for="last-name">Last name</label>
+        <input id="last-name" maxlength="50">
+        <label for="email">Email</label>
+        <input id="email" type="email" maxlength="120">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" maxlength="30">
+        <button class="action" type="submit">Save changes</button>
+        <button class="action" id="logout" type="button">Log out</button> <!-- Sign out of the current local account. -->
+        <p id="status"></p>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

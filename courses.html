@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <main data-view="courses">
+      <header><h1>Courses</h1></header>
+      <label class="search-label" for="search">Search courses</label>
+      <input id="search" type="search" placeholder="Search by course name">
+      <div id="courses" class="cards">
+        <article class="panel course-card">
+          <a class="course-image-link" href="course-network-basics.html"> <!-- Open the course from its image. -->
+            <img class="course-image" src="course-images/network-basics.jpeg" alt="Network Basics course">
+          </a>
+          <h2>Network Basics Course</h2>
+          <div class="course-instructor">
+            <span class="avatar">CB</span>
+            <span>Instructor: Cybrio Team</span>
+          </div>
+          <p class="course-price"><strong>2000</strong> EGP</p>
+          <a class="action" href="course-network-basics.html">View Details</a> <!-- Open the Network Basics course page. -->
+        </article>
+        <article class="panel course-card">
+          <a class="course-image-link" href="course-ccna.html"> <!-- Open the course from its image. -->
+            <img class="course-image" src="course-images/ccna.jpeg" alt="CCNA course">
+          </a>
+          <h2>CCNA Course</h2>
+          <div class="course-instructor">
+            <span class="avatar">CB</span>
+            <span>Instructor: Cybrio Team</span>
+          </div>
+          <p class="course-price"><strong>7000</strong> EGP</p>
+          <a class="action" href="course-ccna.html">View Details</a> <!-- Open the CCNA course page. -->
+        </article>
+        <article class="panel course-card">
+          <a class="course-image-link" href="course-ejpt.html"> <!-- Open the course from its image. -->
+            <img class="course-image" src="course-images/ejpt.jpeg" alt="eJPT course">
+          </a>
+          <h2>eJPT Course</h2>
+          <div class="course-instructor">
+            <span class="avatar">CB</span>
+            <span>Instructor: Cybrio Team</span>
+          </div>
+          <p class="course-price"><strong>3000</strong> EGP</p>
+          <a class="action" href="course-ejpt.html">View Details</a> <!-- Open the eJPT course page. -->
+        </article>
+        <article class="panel course-card">
+          <a class="course-image-link" href="course-purple-team.html"> <!-- Open the course from its image. -->
+            <img class="course-image" src="course-images/purple-team.jpeg" alt="Purple Team course">
+          </a>
+          <h2>Purple Team Course</h2>
+          <div class="course-instructor">
+            <span class="avatar">CB</span>
+            <span>Instructor: Cybrio Team</span>
+          </div>
+          <p class="course-price"><strong>15000</strong> EGP</p>
+          <a class="action" href="course-purple-team.html">View Details</a> <!-- Open the Purple Team course page. -->
+        </article>
+        <p id="no-courses" hidden>No courses match your search.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
